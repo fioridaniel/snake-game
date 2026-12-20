@@ -14,8 +14,10 @@ void drawTable(char tab[ROWS][COLS])
 
 void initializeTable(char tab[ROWS][COLS])
 {
-    for(int i = 0; i < ROWS; i++) {
-        for(int j = 0; j < COLS; j++) {
+    for(int i = 0; i < ROWS; i++)
+    {
+        for(int j = 0; j < COLS; j++)
+        {
             if(i == 0 || j == 0 || i == ROWS - 1 || j == COLS - 1)
             {
                 tab[i][j] = '#';
@@ -57,7 +59,8 @@ void generateTarget(char tab[ROWS][COLS], int *px, int *py)
     tab[tx][ty] = '@';
 }
 
-void moveSnake(char tab[ROWS][COLS], Lista* l, int x, int y) {
+void moveSnake(char tab[ROWS][COLS], Lista* l, int x, int y)
+{
     Node* aux = l->head;
     tab[aux->x][aux->y] = '.';
 
