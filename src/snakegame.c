@@ -58,8 +58,8 @@ void generateTarget(char tab[ROWS][COLS], int *px, int *py)
 }
 
 void moveSnake(char tab[ROWS][COLS], Lista* l, int x, int y) {
-    Node* aux = l->head; // começando pela cauda
-    tab[aux->x][aux->y] = '.'; // limpa a posicao anterior da cauda
+    Node* aux = l->head;
+    tab[aux->x][aux->y] = '.';
 
     while(aux->next != NULL) 
     {
@@ -68,7 +68,6 @@ void moveSnake(char tab[ROWS][COLS], Lista* l, int x, int y) {
         aux = aux->next;
     }
 
-    // atualiza a cabeca da cobra
     l->tail->x = x;
     l->tail->y = y;
 }
@@ -92,28 +91,28 @@ void drawSnake(char tab[ROWS][COLS], Lista* l)
 
 void getUserInput(int* headIndex, int userInput, int direction) 
 {
-    if(userInput == 'w' || userInput == KEY_UP) // mover a snake para cima
+    if(userInput == 'w' || userInput == KEY_UP)
     {
         if(direction == 's' || direction == KEY_DOWN) 
             return;
         headIndex[0]--;   
     }
 
-    else if(userInput == 'a' || userInput == KEY_LEFT) // mover a snake para esquerda
+    else if(userInput == 'a' || userInput == KEY_LEFT)
     {
         if(direction == 'd' || direction == KEY_RIGHT) 
             return;
         headIndex[1]--;      
     }
 
-    else if(userInput == 's' || userInput == KEY_DOWN) // mover para baixo
+    else if(userInput == 's' || userInput == KEY_DOWN)
     {
         if(direction == 'w' || direction == KEY_UP)
             return;
         headIndex[0]++;
     }
 
-    else if(userInput == 'd' || userInput == KEY_RIGHT) // mover para a direita
+    else if(userInput == 'd' || userInput == KEY_RIGHT)
     {
         if(direction == 'a' || direction == KEY_LEFT) 
             return; 
@@ -123,7 +122,7 @@ void getUserInput(int* headIndex, int userInput, int direction)
 
 void foodWasEaten(Lista* lista, char tab[ROWS][COLS], int* headIndex, int* tailIndex, int* tx, int* ty, int* pscore) 
 {
-    if(headIndex[0] == *tx && headIndex[1] == *ty) // logica para ver se a comida foi encontrada
+    if(headIndex[0] == *tx && headIndex[1] == *ty)
     {
         tab[*tx][*ty] = '.';
 

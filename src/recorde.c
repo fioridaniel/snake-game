@@ -8,7 +8,7 @@ int lerPontuacaoRecorde()
     FILE *file = fopen(RECORD_FILE, "r");
     if (!file) 
     {
-        return 0; // se o arquivo não existir, a pontuacao recorde é 0
+        return 0;
     }
 
     int recorde;
