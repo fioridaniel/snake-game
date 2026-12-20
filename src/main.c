@@ -21,8 +21,7 @@ int main()
     generateTarget(tab, &tx, &ty);
 
     Lista* lista = (Lista*)malloc(sizeof(Lista));
-    if(lista == NULL)
-    {
+    if(lista == NULL) {
         return 1;
     }
     inicializaLista(lista);
@@ -38,30 +37,23 @@ int main()
     int direction = 'd';
 
     nodelay(stdscr, TRUE); 
-    while(OnGame) 
-    {
+    while(OnGame) {
         userInput = getch();
 
-        if(userInput == 'e')
-        {
+        if(userInput == 'e') {
             break;
         }
 
-        if(userInput == KEY_ESC)
-        {
+        if(userInput == KEY_ESC) {
             mvprintw(MIDR + 1, COLS + 5, "JOGO PAUSADO.\n");
             mvprintw(MIDR + 2, COLS + 5, "Pressione 'esc' novamente para voltar ao jogo.\n");
-            do
-            {
+            do {
                 userInput = getch();
             } while (userInput != KEY_ESC);
             clear();
             refresh();
             userInput = direction;
-        }
-
-        else if(userInput == ERR || userInput != 'w' && userInput != 'a' && userInput != 's' && userInput != 'd' && userInput != KEY_UP && userInput != KEY_LEFT && userInput != KEY_DOWN && userInput != KEY_RIGHT)
-        {
+        } else if(userInput == ERR || userInput != 'w' && userInput != 'a' && userInput != 's' && userInput != 'd' && userInput != KEY_UP && userInput != KEY_LEFT && userInput != KEY_DOWN && userInput != KEY_RIGHT) {
            userInput = direction;
         }
 
@@ -71,24 +63,18 @@ int main()
 
         foodWasEaten(lista, tab, headIndex, tailIndex, &tx, &ty, &score);
 
-        if(headIndex[0] == ROWS - 1 || headIndex[0] == 0 || headIndex[1] == COLS - 1 || headIndex[1] == 0)
-        {
+        if(headIndex[0] == ROWS - 1 || headIndex[0] == 0 || headIndex[1] == COLS - 1 || headIndex[1] == 0) {
             endgame:
             mvprintw(MIDR, COLS + 5, "VOCE PERDEU\n");
             mvprintw(MIDR + 1, COLS + 5, "Pressione 'e' ou 'esc' para sair, ou pressione qualquer botao para recomecar.\n");
             refresh();
             sleep(3);
 
-            while(true)
-            { 
+            while(true) {
                 userInput = getch();
-                if(userInput == KEY_ESC || userInput == 'e')
-                {
+                if(userInput == KEY_ESC || userInput == 'e') {
                     break;
-                }
-                
-                else if(userInput != ERR)
-                {
+                } else if(userInput != ERR) {
                     clear();
                     liberaLista(lista);
                     goto gamestart;

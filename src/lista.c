@@ -11,8 +11,7 @@ void inicializaLista(Lista* l)
 void insereInicio(Lista* l, int x, int y) 
 {
     Node* novoNo = (Node*)malloc(sizeof(Node));
-    if (!novoNo) 
-    {
+    if (!novoNo) {
         printf("Erro ao alocar memória.\n");
         exit(1);
     }
@@ -21,13 +20,9 @@ void insereInicio(Lista* l, int x, int y)
     novoNo->next = l->head;
     novoNo->prev = NULL;
 
-    if (l->head == NULL) 
-    {
+    if (l->head == NULL) {
         l->tail = novoNo;
-    } 
-    
-    else 
-    {
+    } else {
         l->head->prev = novoNo;
     }
     l->head = novoNo;
@@ -36,8 +31,7 @@ void insereInicio(Lista* l, int x, int y)
 void insereFim(Lista* l, int x, int y) 
 {
     Node* novoNo = (Node*)malloc(sizeof(Node));
-    if (!novoNo) 
-    {
+    if (!novoNo) {
         printf("Erro ao alocar memória.\n");
         exit(1);
     }
@@ -46,13 +40,9 @@ void insereFim(Lista* l, int x, int y)
     novoNo->next = NULL;
     novoNo->prev = l->tail;
 
-    if (l->tail == NULL) 
-    {
+    if (l->tail == NULL) {
         l->head = novoNo;
-    } 
-    
-    else 
-    {
+    } else {
         l->tail->next = novoNo;
     }
     l->tail = novoNo;
@@ -60,8 +50,7 @@ void insereFim(Lista* l, int x, int y)
 
 int removeInicio(Lista* l, int* x, int* y) 
 {
-    if (listaVazia(l)) 
-    {
+    if (listaVazia(l)) {
         printf("Lista vazia.\n");
         return 0;
     }
@@ -70,13 +59,9 @@ int removeInicio(Lista* l, int* x, int* y)
     *y = temp->y;
 
     l->head = l->head->next;
-    if (l->head == NULL) 
-    {
+    if (l->head == NULL) {
         l->tail = NULL;
-    } 
-    
-    else 
-    {
+    } else {
         l->head->prev = NULL;
     }
 
@@ -86,8 +71,7 @@ int removeInicio(Lista* l, int* x, int* y)
 
 int removeFim(Lista* l, int* x, int* y) 
 {
-    if (listaVazia(l)) 
-    {
+    if (listaVazia(l)) {
         printf("Lista vazia.\n");
         return 0;
     }
@@ -97,13 +81,9 @@ int removeFim(Lista* l, int* x, int* y)
     *y = temp->y;
 
     l->tail = l->tail->prev;
-    if (l->tail == NULL) 
-    {
+    if (l->tail == NULL) {
         l->head = NULL;
-    } 
-    
-    else 
-    {
+    } else {
         l->tail->next = NULL;
     }
 
@@ -119,16 +99,14 @@ int listaVazia(Lista* l)
 void liberaLista(Lista* l) 
 {
     int x, y;
-    while (!listaVazia(l)) 
-    {
+    while (!listaVazia(l)) {
         removeInicio(l, &x, &y);
     }
 }
 
 int getInicio(Lista* l, int* x, int* y) 
 {
-    if (listaVazia(l)) 
-    {
+    if (listaVazia(l)) {
         printf("Lista vazia.\n");
         return 0;
     }
@@ -139,8 +117,7 @@ int getInicio(Lista* l, int* x, int* y)
 
 int getFim(Lista* l, int* x, int* y) 
 {
-    if (listaVazia(l)) 
-    {
+    if (listaVazia(l)) {
         printf("Lista vazia.\n");
         return 0;
     }

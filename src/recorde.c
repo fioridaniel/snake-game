@@ -6,8 +6,7 @@
 int lerPontuacaoRecorde() 
 {
     FILE *file = fopen(RECORD_FILE, "r");
-    if (!file) 
-    {
+    if (!file) {
         return 0;
     }
 
@@ -21,11 +20,9 @@ bool salvarPontuacaoRecorde(int score)
 {
     int pr = lerPontuacaoRecorde();
 
-    if(score > pr)
-    {
+    if(score > pr) {
         FILE *file = fopen(RECORD_FILE, "w");
-        if (file) 
-        {
+        if (file) {
             fprintf(file, "%d", score);
             fclose(file);
             return true;

@@ -2,10 +2,8 @@
 
 void drawTable(char tab[ROWS][COLS])
 {
-    for(int i = 0; i < ROWS; i++) 
-    {
-        for(int j = 0; j < COLS; j++) 
-        {
+    for(int i = 0; i < ROWS; i++) {
+        for(int j = 0; j < COLS; j++) {
             mvaddch(i, j, tab[i][j]);
         }
     }
@@ -14,16 +12,11 @@ void drawTable(char tab[ROWS][COLS])
 
 void initializeTable(char tab[ROWS][COLS])
 {
-    for(int i = 0; i < ROWS; i++)
-    {
-        for(int j = 0; j < COLS; j++)
-        {
-            if(i == 0 || j == 0 || i == ROWS - 1 || j == COLS - 1)
-            {
+    for(int i = 0; i < ROWS; i++) {
+        for(int j = 0; j < COLS; j++) {
+            if(i == 0 || j == 0 || i == ROWS - 1 || j == COLS - 1) {
                 tab[i][j] = '#';
-            }
-            else
-            {
+            } else {
                 tab[i][j] = '.';
             }
         }
@@ -49,8 +42,7 @@ void delay(int milliseconds)
 void generateTarget(char tab[ROWS][COLS], int *px, int *py)
 {
     int tx, ty;
-    do
-    {
+    do {
         tx = rand() % (ROWS - 2) + 1; 
         ty = rand() % (COLS - 2) + 1;
     } while (tab[tx][ty] != '.');
@@ -64,8 +56,7 @@ void moveSnake(char tab[ROWS][COLS], Lista* l, int x, int y)
     Node* aux = l->head;
     tab[aux->x][aux->y] = '.';
 
-    while(aux->next != NULL) 
-    {
+    while(aux->next != NULL) {
         aux->x = aux->next->x;
         aux->y = aux->next->y;
         aux = aux->next;
@@ -80,13 +71,11 @@ void drawSnake(char tab[ROWS][COLS], Lista* l)
     Node* t = l->tail;
     Node* aux = t->prev;
 
-    if(t != NULL) 
-    {
+    if(t != NULL) {
         tab[t->x][t->y] = HEAD;
     }
     
-    while(aux != NULL) 
-    {
+    while(aux != NULL) {
         tab[aux->x][aux->y] = 'o';
         aux = aux->prev;
     }
@@ -94,29 +83,19 @@ void drawSnake(char tab[ROWS][COLS], Lista* l)
 
 void getUserInput(int* headIndex, int userInput, int direction) 
 {
-    if(userInput == 'w' || userInput == KEY_UP)
-    {
+    if(userInput == 'w' || userInput == KEY_UP) {
         if(direction == 's' || direction == KEY_DOWN) 
             return;
         headIndex[0]--;   
-    }
-
-    else if(userInput == 'a' || userInput == KEY_LEFT)
-    {
+    } else if(userInput == 'a' || userInput == KEY_LEFT) {
         if(direction == 'd' || direction == KEY_RIGHT) 
             return;
         headIndex[1]--;      
-    }
-
-    else if(userInput == 's' || userInput == KEY_DOWN)
-    {
+    } else if(userInput == 's' || userInput == KEY_DOWN) {
         if(direction == 'w' || direction == KEY_UP)
             return;
         headIndex[0]++;
-    }
-
-    else if(userInput == 'd' || userInput == KEY_RIGHT)
-    {
+    } else if(userInput == 'd' || userInput == KEY_RIGHT) {
         if(direction == 'a' || direction == KEY_LEFT) 
             return; 
         headIndex[1]++;
@@ -125,37 +104,25 @@ void getUserInput(int* headIndex, int userInput, int direction)
 
 void foodWasEaten(Lista* lista, char tab[ROWS][COLS], int* headIndex, int* tailIndex, int* tx, int* ty, int* pscore) 
 {
-    if(headIndex[0] == *tx && headIndex[1] == *ty)
-    {
+    if(headIndex[0] == *tx && headIndex[1] == *ty) {
         tab[*tx][*ty] = '.';
 
         generateTarget(tab, tx, ty);
 
-        if(tab[tailIndex[0]][tailIndex[1] + 1] == 'o')
-        {
+        if(tab[tailIndex[0]][tailIndex[1] + 1] == 'o') {
             tailIndex[1]--;
-        }
-
-        else if(tab[tailIndex[0]][tailIndex[1] - 1] == 'o')
-        {
+        } else if(tab[tailIndex[0]][tailIndex[1] - 1] == 'o') {
             tailIndex[1]++;
-        }
-
-        else if(tab[tailIndex[0] + 1][tailIndex[1]] == 'o')
-        {
+        } else if(tab[tailIndex[0] + 1][tailIndex[1]] == 'o') {
             tailIndex[0]--;
-        }
-        
-        else if(tab[tailIndex[0] - 1][tailIndex[1]] == 'o')
-        {
+        } else if(tab[tailIndex[0] - 1][tailIndex[1]] == 'o') {
             tailIndex[0]++;
         }
 
         insereInicio(lista, tailIndex[0], tailIndex[1]);
         (*pscore)++;
         
-        if(salvarPontuacaoRecorde(*pscore))
-        {
+        if(salvarPontuacaoRecorde(*pscore)) {
             mvprintw(2, COLS + 5, "Pontuacao recorde: %d\n", lerPontuacaoRecorde());
         }
     }

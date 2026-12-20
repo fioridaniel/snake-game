@@ -1,16 +1,14 @@
 #ifndef LISTA_H
 #define LISTA_H
 
-typedef struct Node
-{
+typedef struct Node {
     int x;
     int y;
     struct Node* next;
     struct Node* prev;
 } Node;
 
-typedef struct
-{
+typedef struct {
     Node* head;
     Node* tail;
 } Lista;
