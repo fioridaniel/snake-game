@@ -35,11 +35,12 @@ A classic Snake game built in C with a cool terminal interface using the ncurses
 
 Here’s what’s inside:
 
-- `main.c`: The heart of the game—runs the main loop and ties everything together.
-- `snakegame.c`: Handles the game logic, like drawing the board, moving the snake, and spawning food.
-- `lista.c`: A doubly-linked list to keep track of the snake’s body.
-- `recorde.c`: Manages reading and saving the high score.
-- `makefile`: Makes compiling a breeze.
+- `src/main.c`: The heart of the game—runs the main loop and ties everything together.
+- `src/snakegame.c`: Handles the game logic, like drawing the board, moving the snake, and spawning food.
+- `src/lista.c`: A doubly-linked list to keep track of the snake’s body.
+- `src/recorde.c`: Manages reading and saving the high score.
+- `include/`: Header files for each module.
+- `Makefile`: Builds the game, putting object files in `build/`.
 
 ## Contributing
 
